@@ -21,6 +21,13 @@
 #ifndef _REFERENCE_X
 	#define _REFERENCE_X(T, A) T&
 #endif
+#ifndef _FPOSOFF
+	// Legacy pre-UCRT <stdio.h> macro that the UCRT no longer provides. st6::fpos below applies it to
+	// an fpos_t, a type that does not depend on the class template's parameter, so under /permissive-
+	// the name has to resolve when the template is defined rather than when it is instantiated - the
+	// file fails to compile on any current toolset without this, whether or not fpos is ever used.
+	#define _FPOSOFF(fp) ((long)(fp))
+#endif
 
 namespace st6
 {
